@@ -557,3 +557,107 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.style.opacity = '1';
     }, 100);
 }); 
+
+// ---------------------------------------------------------------------------
+// Shared header (Dec 2026): sticky shadow, mobile menu, accessible dropdowns
+// ---------------------------------------------------------------------------
+(function () {
+    const header = document.querySelector('.ds-header');
+    if (!header) return;
+
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 4);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const toggle = header.querySelector('.ds-header-toggle');
+    const nav = header.querySelector('.ds-header-nav');
+    if (toggle && nav) {
+        toggle.addEventListener('click', () => {
+            const open = nav.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        });
+    }
+
+    const items = Array.from(header.querySelectorAll('.ds-menu > li.has-dd'));
+    const setOpen = (li, open) => {
+        li.classList.toggle('is-open', open);
+        const trigger = li.querySelector('.ds-menu-trigger');
+        if (trigger) trigger.setAttribute('aria-expanded', String(open));
+    };
+    const closeAll = (except) => items.forEach((li) => { if (li !== except) setOpen(li, false); });
+
+    items.forEach((li) => {
+        const trigger = li.querySelector('.ds-menu-trigger');
+        const links = Array.from(li.querySelectorAll('.ds-dd a'));
+        trigger.addEventListener('click', () => {
+            const open = !li.classList.contains('is-open');
+            closeAll(li);
+            setOpen(li, open);
+        });
+        trigger.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' && links.length) {
+                e.preventDefault();
+                e.stopPropagation();
+                closeAll(li);
+                setOpen(li, true);
+                links[0].focus();
+            }
+        });
+        li.addEventListener('keydown', (e) => {
+            const i = links.indexOf(document.activeElement);
+            if (e.key === 'Escape') {
+                setOpen(li, false);
+                trigger.focus();
+            } else if (i > -1 && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+                e.preventDefault();
+                const next = (i + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
+                links[next].focus();
+            }
+        });
+        // Keep hover state and aria-expanded in sync on desktop
+        li.addEventListener('mouseenter', () => { if (window.matchMedia('(hover: hover) and (min-width: 1081px)').matches) trigger.setAttribute('aria-expanded', 'true'); });
+        li.addEventListener('mouseleave', () => { if (window.matchMedia('(hover: hover) and (min-width: 1081px)').matches) setOpen(li, false); });
+        li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget)) setOpen(li, false); });
+    });
+
+    document.addEventListener('click', (e) => { if (!header.contains(e.target)) closeAll(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+})();
+
+// ---------------------------------------------------------------------------
+// Tabs (role="tablist"): click, arrow keys, Home/End. Without JS every panel shows.
+// ---------------------------------------------------------------------------
+document.querySelectorAll('[data-tabs]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+    if (!tabs.length || panels.some((p) => !p)) return;
+    root.classList.add('js-tabs');
+
+    const select = (index, focus) => {
+        tabs.forEach((tab, i) => {
+            const on = i === index;
+            tab.setAttribute('aria-selected', String(on));
+            tab.tabIndex = on ? 0 : -1;
+            panels[i].hidden = !on;
+        });
+        if (focus) tabs[index].focus();
+    };
+
+    let start = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+    const hashIndex = panels.findIndex((p) => location.hash && p.id === location.hash.slice(1));
+    if (hashIndex > -1) start = hashIndex;
+    select(start > -1 ? start : 0, false);
+
+    tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => select(i, false));
+        tab.addEventListener('keydown', (e) => {
+            let next = null;
+            if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') next = 0;
+            else if (e.key === 'End') next = tabs.length - 1;
+            if (next !== null) { e.preventDefault(); select(next, true); }
+        });
+    });
+});
