@@ -198,6 +198,8 @@ body.ds-page {
 .ds-dark .ds-row-list .ds-row { border-top-color: var(--ds-hairline-dark); }
 .ds-dark .ds-row-list .ds-row-body { color: var(--ds-dark-text-body); }
 .ds-dark .ds-row-list .ds-row-arrow { color: var(--ds-accent-on-dark); }
+.ds-row-list a.ds-row { color: inherit; }
+.ds-row-list a.ds-row:hover .ds-row-title { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Offer panel + deliverables (Financial Institutions "Services" block) */
 .ds-offer-split { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 48px; align-items: center; }
@@ -410,7 +412,7 @@ body.ds-page {
 /* Book/contact page */
 .ds-info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .ds-info-card { padding: 28px; border: 1px solid var(--ds-hairline); }
-.ds-info-card h2 { font-size: 19px; margin: 0 0 10px; }
+.ds-info-card h2, .ds-info-card h3 { font-size: 19px; margin: 0 0 10px; }
 .ds-info-card p { font-size: 14.5px; line-height: 1.6; color: var(--ds-text-secondary); margin: 0 0 14px; }
 .ds-pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
 .ds-pill { font-size: 13px; font-weight: 600; padding: 8px 14px; border: 1px solid var(--ds-hairline); border-radius: 999px; color: var(--ds-text-secondary); }
