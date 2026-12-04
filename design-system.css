@@ -503,6 +503,7 @@ body.ds-page {
   .ds-format-item { border-left: 0; border-top: 1px solid var(--ds-hairline); padding: 20px 0 0; }
   .ds-dark .ds-format-item { border-top-color: var(--ds-hairline-dark); }
   .ds-format-item:first-child { border-top: 0; }
+  .ds-format-grid.ds-format-grid-4 { grid-template-columns: 1fr; }
   .ds-hero h1, .ds-page-header h1 { font-size: 38px; }
   .ds-cta-band { flex-direction: column; align-items: flex-start; }
 }
