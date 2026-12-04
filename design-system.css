@@ -121,6 +121,13 @@ body.ds-page {
 .ds-nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .ds-nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .ds-nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+/* Eight nav items: tighten spacing on mid-size screens, then switch to the menu toggle */
+@media (max-width: 1199px) { .ds-nav-links { gap: 20px; } }
+@media (max-width: 1120px) {
+  .ds-nav-toggle { display: flex; }
+  .ds-nav-links { display: none; flex-direction: column; align-items: flex-start; gap: 18px; width: 100%; padding-top: 8px; }
+  .ds-nav-links.is-open { display: flex; }
+}
 
 /* Hero */
 .ds-hero {
