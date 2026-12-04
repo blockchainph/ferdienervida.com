@@ -331,7 +331,7 @@ body.ds-page {
 /* Services page: numbered detail rows */
 .ds-service-row { padding: 64px var(--ds-gutter); border-bottom: 1px solid var(--ds-hairline); display: grid; grid-template-columns: 80px 1fr 1fr; gap: 40px; }
 .ds-service-row .ds-num { font-family: 'Source Serif 4', serif; font-size: 24px; color: var(--ds-text-muted); }
-.ds-service-row h2 { font-size: 28px; line-height: 1.2; margin: 0 0 14px; }
+.ds-service-row h2, .ds-service-row h3 { font-size: 28px; line-height: 1.2; margin: 0 0 14px; }
 .ds-service-row .ds-body { font-size: 15.5px; line-height: 1.65; color: var(--ds-text-secondary); margin: 0 0 20px; }
 .ds-covered-label { font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ds-text-muted); margin-bottom: 14px; }
 .ds-covered-item { font-size: 14.5px; line-height: 1.6; color: var(--ds-text-secondary); padding: 10px 0; border-top: 1px solid var(--ds-hairline); }
