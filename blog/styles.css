@@ -15,13 +15,13 @@
   color: var(--ds-accent);
 }
 .hero-title {
-  font-family: 'Source Serif 4', serif; font-weight: 500;
+  font-family: var(--ds-font-head); font-size-adjust: none; font-weight: 500;
   font-size: 56px; line-height: 1.08; letter-spacing: -0.015em; max-width: 18ch; margin: 0 0 22px;
 }
 .hero-subtitle { font-size: 18px; line-height: 1.6; color: var(--ds-text-secondary); margin: 0; }
 
 .section-header { margin-bottom: 8px; }
-.section-header h2 { font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 28px; margin: 0 0 8px; }
+.section-header h2 { font-family: var(--ds-font-head); font-size-adjust: none; font-weight: 500; font-size: 28px; margin: 0 0 8px; }
 .section-header p { color: var(--ds-text-secondary); margin: 0; }
 
 /* Article list */
@@ -36,7 +36,7 @@
 .featured-badge {
   padding: 2px 8px; border: 1px solid var(--ds-accent); color: var(--ds-accent); font-weight: 600;
 }
-.article-card-title { font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 28px; line-height: 1.2; margin: 14px 0 12px; }
+.article-card-title { font-family: var(--ds-font-head); font-size-adjust: none; font-weight: 500; font-size: 28px; line-height: 1.2; margin: 14px 0 12px; }
 .article-card-title a { color: var(--ds-text); text-decoration: none; }
 .article-card-title a:hover { color: var(--ds-accent); }
 .article-card-excerpt { font-size: 15.5px; line-height: 1.65; color: var(--ds-text-secondary); margin: 0 0 14px; max-width: 62ch; }
@@ -50,7 +50,7 @@
 .article-backlink { margin-bottom: 28px; }
 .article-page-card { padding: 0; }
 .post-title {
-  font-family: 'Source Serif 4', serif; font-weight: 500;
+  font-family: var(--ds-font-head); font-size-adjust: none; font-weight: 500;
   font-size: 46px; line-height: 1.1; letter-spacing: -0.012em; margin: 18px 0 16px;
 }
 .post-excerpt { font-size: 19px; line-height: 1.6; color: var(--ds-text-secondary); margin: 0 0 32px; }
@@ -60,7 +60,7 @@
 .post-content { font-size: 17.5px; line-height: 1.8; color: var(--ds-text); }
 .post-content > * + * { margin-top: 22px; }
 .post-content h4 {
-  font-family: 'Source Serif 4', serif; font-weight: 500;
+  font-family: var(--ds-font-head); font-size-adjust: none; font-weight: 500;
   font-size: 30px; line-height: 1.2; margin-top: 48px; margin-bottom: -4px;
 }
 .post-content h5 {
@@ -72,7 +72,7 @@
 .post-content li + li { margin-top: 8px; }
 .post-content blockquote { margin: 32px 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--ds-accent); }
 .post-content blockquote p {
-  margin: 0; font-family: 'Source Serif 4', serif; font-style: italic; font-size: 22px; line-height: 1.55;
+  margin: 0; font-family: var(--ds-font-body); font-style: italic; font-size: 22px; line-height: 1.55;
 }
 .post-content img { max-width: 100%; height: auto; }
 
@@ -108,7 +108,7 @@
 .like-button.is-liked { background: var(--ds-accent); border-color: var(--ds-accent); color: #fff; cursor: default; }
 .comment-submit:hover { background: var(--ds-accent); border-color: var(--ds-accent); }
 .comments-panel { padding: 26px; }
-.article-comments-title { font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 28px; margin: 0 0 6px; }
+.article-comments-title { font-family: var(--ds-font-head); font-size-adjust: none; font-weight: 500; font-size: 28px; margin: 0 0 6px; }
 .comment-note, .comment-empty { color: var(--ds-text-muted); font-size: 14.5px; margin: 0; }
 .comments-list { display: grid; gap: 12px; margin: 18px 0; }
 .comment-card { padding: 18px; }
@@ -131,7 +131,7 @@
 /* About (blog index) */
 .about { padding: 64px 0 80px; border-top: 1px solid var(--ds-hairline); }
 .about-content { display: grid; grid-template-columns: 1fr; gap: 32px; }
-.about-text h2 { font-family: 'Source Serif 4', serif; font-weight: 500; font-size: 28px; margin: 0 0 16px; }
+.about-text h2 { font-family: var(--ds-font-head); font-size-adjust: none; font-weight: 500; font-size: 28px; margin: 0 0 16px; }
 .about-text p { font-size: 16px; line-height: 1.75; color: var(--ds-text-secondary); margin: 0; }
 .about-text p + p { margin-top: 14px; }
 .about-visual { display: none; }

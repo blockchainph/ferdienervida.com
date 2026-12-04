@@ -46,7 +46,7 @@
     var style = document.createElement("style");
     style.textContent = [
       ":host{all:initial}",
-      ".wrap{position:fixed;right:20px;bottom:20px;z-index:2147483000;font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#fff7f2}",
+      ".wrap{position:fixed;right:20px;bottom:20px;z-index:2147483000;font-size-adjust:none;font-family:'Libre Franklin',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#fff7f2}",
       ".launcher{display:flex;align-items:center;gap:10px}",
       ".chat-nudge{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid rgba(255,181,156,.18);border-radius:999px;background:rgba(18,7,7,.92);color:#fff7f2;box-shadow:0 18px 40px rgba(0,0,0,.34);font-size:13px;font-weight:700;letter-spacing:.01em;cursor:pointer;transition:transform .18s ease,opacity .18s ease}",
       ".chat-nudge::after{content:'';width:8px;height:8px;border-radius:999px;background:#ffb59c;box-shadow:0 0 0 0 rgba(255,181,156,.55);animation:ping 1.8s infinite}",

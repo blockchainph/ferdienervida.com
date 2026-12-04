@@ -8,14 +8,14 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../design-system.css">
     <style>
       .law-sort { max-width: 860px; }
       .law-progress { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; font-size: 13px; color: var(--ds-text-muted); }
       .law-progress-bar { flex: 1; height: 3px; background: var(--ds-hairline); }
       .law-progress-bar span { display: block; height: 100%; width: 0; background: var(--ds-accent); transition: width .25s ease; }
-      .law-quote { margin: 0 0 14px; padding: 28px 30px; background: color-mix(in srgb, var(--ds-text) 5%, var(--ds-bg)); border-left: 3px solid var(--ds-accent); font-family: 'Source Serif 4', serif; font-size: 22px; line-height: 1.45; font-style: italic; }
+      .law-quote { margin: 0 0 14px; padding: 28px 30px; background: color-mix(in srgb, var(--ds-text) 5%, var(--ds-bg)); border-left: 3px solid var(--ds-accent); font-family: var(--ds-font-head); font-size-adjust: none; font-size: 22px; line-height: 1.45; font-style: italic; }
       .law-prompt { font-size: 14.5px; color: var(--ds-text-secondary); margin: 0 0 18px; }
       .law-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
       .law-option { text-align: left; font: inherit; cursor: pointer; padding: 16px 18px; border: 1px solid var(--ds-hairline); background: transparent; color: var(--ds-text); transition: border-color .15s ease, background-color .15s ease; }
@@ -32,7 +32,7 @@
       .law-verdict.ok { color: oklch(42% 0.12 150); }
       .law-verdict.no { color: oklch(46% 0.17 27); }
       .law-why { margin: 0 0 18px; font-size: 16px; line-height: 1.65; color: var(--ds-text-secondary); }
-      .law-score { font-family: 'Source Serif 4', serif; font-size: 56px; font-weight: 600; margin: 0 0 6px; }
+      .law-score { font-family: var(--ds-font-head); font-size-adjust: none; font-size: 56px; font-weight: 600; margin: 0 0 6px; }
       .law-review { list-style: none; margin: 26px 0 28px; padding: 0; }
       .law-review li { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--ds-hairline); font-size: 15px; line-height: 1.5; }
       .law-review .mark { flex: 0 0 22px; font-weight: 700; }

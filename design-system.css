@@ -18,13 +18,16 @@
   --ds-hairline-dark: oklch(30% 0.02 250);
   --ds-max-width: 1400px;
   --ds-gutter: 48px;
+  --ds-font-head: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+  --ds-font-body: 'Newsreader', Georgia, 'Times New Roman', serif;
 }
 
 body.ds-page {
   margin: 0;
   background: var(--ds-bg);
   color: var(--ds-text);
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: var(--ds-font-body);
+  font-size-adjust: 0.5; /* Newsreader has a small x-height; match the reading size of the previous body font */
   -webkit-font-smoothing: antialiased;
 }
 
@@ -38,7 +41,7 @@ body.ds-page {
 .ds-wrap { max-width: var(--ds-max-width); margin: 0 auto; }
 
 .ds-page h1, .ds-page h2, .ds-page h3 {
-  font-family: 'Source Serif 4', serif;
+  font-family: var(--ds-font-head);
   font-weight: 600;
   letter-spacing: -0.01em;
   margin: 0;
@@ -87,7 +90,7 @@ body.ds-page {
   border-bottom: 1px solid var(--ds-hairline);
 }
 .ds-brand {
-  font-family: 'Source Serif 4', serif;
+  font-family: var(--ds-font-head);
   font-size: 21px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -162,7 +165,7 @@ body.ds-page {
   padding: 32px var(--ds-gutter);
 }
 .ds-stat { flex: 1 1 200px; padding: 0 28px; border-left: 1px solid var(--ds-hairline); }
-.ds-stat-value { font-family: 'Source Serif 4', serif; font-size: 32px; font-weight: 600; color: var(--ds-accent); }
+.ds-stat-value { font-family: var(--ds-font-head); font-size: 32px; font-weight: 600; color: var(--ds-accent); }
 .ds-stat-label { font-size: 13.5px; color: var(--ds-text-secondary); margin-top: 4px; }
 
 /* Sections & asymmetric splits */
@@ -182,7 +185,7 @@ body.ds-page {
 
 /* Numbered list (Client problem) */
 .ds-numbered-item { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 28px 0; border-top: 1px solid var(--ds-hairline); }
-.ds-numbered-item .ds-num { font-family: 'Source Serif 4', serif; font-size: 22px; color: var(--ds-text-muted); }
+.ds-numbered-item .ds-num { font-family: var(--ds-font-head); font-size: 22px; color: var(--ds-text-muted); }
 .ds-numbered-item .ds-item-title { font-size: 19px; font-weight: 600; margin-bottom: 8px; }
 .ds-numbered-item .ds-item-body { font-size: 15px; line-height: 1.6; color: var(--ds-text-secondary); }
 
@@ -261,7 +264,7 @@ body.ds-page {
 /* Reviews */
 .ds-reviews-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; }
 .ds-review-featured { border-top: 2px solid var(--ds-text); padding-top: 28px; }
-.ds-review-featured blockquote { font-family: 'Source Serif 4', serif; font-style: italic; font-size: 28px; line-height: 1.4; margin: 0 0 20px; }
+.ds-review-featured blockquote { font-family: var(--ds-font-body); font-style: italic; font-size: 28px; line-height: 1.4; margin: 0 0 20px; }
 .ds-review-featured cite { font-size: 14px; color: var(--ds-text-muted-2); font-style: normal; }
 .ds-review-small-list { display: flex; flex-direction: column; gap: 32px; }
 .ds-review-small { border-top: 1px solid var(--ds-hairline); padding-top: 20px; }
@@ -298,7 +301,7 @@ body.ds-page {
 
 /* Footer */
 .ds-footer { padding: 64px var(--ds-gutter) 40px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; }
-.ds-footer-brand { font-family: 'Source Serif 4', serif; font-size: 19px; font-weight: 600; margin-bottom: 12px; }
+.ds-footer-brand { font-family: var(--ds-font-head); font-size: 19px; font-weight: 600; margin-bottom: 12px; }
 .ds-footer p { font-size: 14.5px; line-height: 1.6; color: var(--ds-text-muted-2); max-width: 38ch; margin: 0 0 18px; }
 .ds-footer-social { display: flex; gap: 10px; flex-wrap: wrap; }
 .ds-footer-social a {
@@ -330,7 +333,7 @@ body.ds-page {
 
 /* Services page: numbered detail rows */
 .ds-service-row { padding: 64px var(--ds-gutter); border-bottom: 1px solid var(--ds-hairline); display: grid; grid-template-columns: 80px 1fr 1fr; gap: 40px; }
-.ds-service-row .ds-num { font-family: 'Source Serif 4', serif; font-size: 24px; color: var(--ds-text-muted); }
+.ds-service-row .ds-num { font-family: var(--ds-font-head); font-size: 24px; color: var(--ds-text-muted); }
 .ds-service-row h2, .ds-service-row h3 { font-size: 28px; line-height: 1.2; margin: 0 0 14px; }
 .ds-service-row .ds-body { font-size: 15.5px; line-height: 1.65; color: var(--ds-text-secondary); margin: 0 0 20px; }
 .ds-covered-label { font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ds-text-muted); margin-bottom: 14px; }
@@ -368,7 +371,7 @@ body.ds-page {
 /* Cards (used for interior pages not modeled by the handoff — Reviews rating summary, Media & Recognition featured-in) */
 .ds-card { border: 1px solid var(--ds-hairline); border-radius: 2px; padding: 24px; background: var(--ds-bg); }
 .ds-summary-bar { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 24px 0; border-bottom: 1px solid var(--ds-hairline); margin-bottom: 40px; }
-.ds-summary-rating { font-family: 'Source Serif 4', serif; font-size: 40px; font-weight: 600; }
+.ds-summary-rating { font-family: var(--ds-font-head); font-size: 40px; font-weight: 600; }
 .ds-summary-stars { color: var(--ds-accent); letter-spacing: 0.1em; }
 
 /* Recognition / featured-in grid */
@@ -507,3 +510,11 @@ body.ds-page {
   .ds-hero h1, .ds-page-header h1 { font-size: 38px; }
   .ds-cta-band { flex-direction: column; align-items: flex-start; }
 }
+
+/* Labels, navigation and controls use the headline face; reading text stays in the serif */
+.ds-nav, .ds-btn, .ds-eyebrow, .ds-tag, .ds-tags span, .ds-pill, .ds-case-tags span,
+.ds-case-details strong, .ds-covered-label, .ds-logo-strip-label, .ds-engagement-group-label,
+.ds-stat-label, .ds-footer-col-label, .ds-footer-links, .ds-copyright, .ds-carousel-status,
+.ds-verified-credential, .ds-row-title, .ds-item-title, .ds-deliverable strong,
+.ds-response, .ds-footer-contact a, .ds-hero-actions a, .ds-link-row-actions a { font-family: var(--ds-font-head); font-size-adjust: none; }
+.ds-page h1, .ds-page h2, .ds-page h3, .ds-stat-value, .ds-num, .ds-footer-brand, .ds-brand, .ds-summary-rating { font-size-adjust: none; }
