@@ -13,23 +13,53 @@
     <script src="../analytics.js"></script>
 </head>
 <body class="ds-page">
+  <a class="ds-skip" href="#main">Skip to content</a>
+  <div class="ds-topbar">
+      <div class="ds-topbar-inner">
+          <a href="mailto:contact@ferdienervida.com"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2 .9V18h16V6.4l-7.4 5.6a1 1 0 0 1-1.2 0L4 6.4ZM18.6 6H5.4L12 11l6.6-5Z"/></svg>contact@ferdienervida.com</a>
+          <a href="https://www.linkedin.com/in/ferdiejamesnervida/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      </div>
+  </div>
+  <header class="ds-header">
+      <div class="ds-header-inner">
+          <a class="ds-brand" href="/">Ferdie Nervida</a>
+          <button class="ds-header-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+          <nav class="ds-header-nav" id="site-menu" aria-label="Main navigation">
+              <ul class="ds-menu">
+                  <li class="has-dd">
+                      <button class="ds-menu-trigger" type="button" aria-expanded="false" aria-controls="dd-who">Who I Work With<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+                      <ul class="ds-dd" id="dd-who">
+                          <li><a href="/government/">Government &amp; LGUs</a></li>
+                          <li><a href="/organizations/">Businesses</a></li>
+                          <li><a href="/financial-institutions/">Financial Institutions</a></li>
+                      </ul>
+                  </li>
+                  <li class="has-dd">
+                      <button class="ds-menu-trigger" type="button" aria-expanded="false" aria-controls="dd-services">Services<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+                      <ul class="ds-dd" id="dd-services">
+                          <li><a href="/services/#government">Government &amp; LGUs</a></li>
+                          <li><a href="/services/#organizations">Businesses</a></li>
+                          <li><a href="/services/#financial-institutions">Financial Institutions</a></li>
+                          <li><a href="/services/" aria-current="page">All services</a></li>
+                      </ul>
+                  </li>
+                  <li><a class="ds-menu-link" href="/past-engagements/">Engagements</a></li>
+                  <li><a class="ds-menu-link" href="/tools/">Tools</a></li>
+                  <li><a class="ds-menu-link" href="/blog/">Insights</a></li>
+                  <li class="has-dd">
+                      <button class="ds-menu-trigger" type="button" aria-expanded="false" aria-controls="dd-about">About<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+                      <ul class="ds-dd" id="dd-about">
+                          <li><a href="/media-recognition/">Media &amp; Recognition</a></li>
+                          <li><a href="/reviews/">Reviews</a></li>
+                      </ul>
+                  </li>
+                  <li class="ds-menu-cta"><a class="ds-btn ds-btn-fill ds-btn-sm" href="/book/">Request Proposal</a></li>
+              </ul>
+          </nav>
+      </div>
+  </header>
   <div class="ds-wrap">
-    <nav class="ds-nav">
-        <a class="ds-brand" href="/">Ferdie Nervida</a>
-        <button class="ds-nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-            <span></span><span></span><span></span>
-        </button>
-        <div class="ds-nav-links">
-            <a href="/government/">Government &amp; LGUs</a>
-            <a href="/organizations/">Businesses</a>
-            <a href="/financial-institutions/">Financial Institutions</a>
-            <a class="is-active" href="/services/">Services</a>
-            <a href="/past-engagements/">Engagements</a>
-            <a href="/tools/">Tools</a>
-            <a href="/blog/">Insights</a>
-            <a class="ds-btn ds-btn-fill ds-btn-sm" href="/book/">Request Proposal</a>
-        </div>
-    </nav>
+    <span id="main"></span>
 
     <section class="ds-page-header ds-bordered">
         <p class="ds-eyebrow">Services</p>
@@ -37,137 +67,176 @@
         <p>Programs for government offices and LGUs, businesses and organizations, and financial institutions. Jump to <a href="#government">Government &amp; LGUs</a>, <a href="#organizations">Businesses &amp; organizations</a> or <a href="#financial-institutions">Financial institutions</a>.</p>
     </section>
 
-    <section class="ds-section" id="government">
-        <div class="ds-section-head">
-            <div>
-                <p class="ds-eyebrow">For government offices and LGUs</p>
-                <h2>Government &amp; LGUs</h2>
-            </div>
-            <a href="/government/">Government programs in detail &nbsp;→</a>
+    <section class="ds-section" id="programs">
+        <div class="ds-heading">
+            <h2>Training <em class="ds-hl">programs</em> by audience</h2>
         </div>
-        <div class="ds-row-list">
-                <a class="ds-row" id="lgu-cybersecurity" href="/government/#lgu-cybersecurity"><div class="ds-row-title">LGU Cybersecurity Capacity Program</div><div class="ds-row-body">3 days, on-site, for LGU IT and CERT teams. Leave with a maturity baseline and a draft incident response plan.</div><div class="ds-row-arrow">→</div></a>
-                <a class="ds-row" id="drp" href="/government/#drp"><div class="ds-row-title">ICT Disaster Recovery Planning Workshop</div><div class="ds-row-body">Half-day to 1 day for offices running treasury, assessment and payroll systems. Participants build a disaster recovery plan draft.</div><div class="ds-row-arrow">→</div></a>
-                <a class="ds-row" id="data-privacy" href="/government/#data-privacy"><div class="ds-row-title">Data Privacy and PIA Workshop</div><div class="ds-row-body">1 to 2 days for privacy officers, DPOs, records and HR staff. Leave with a privacy impact assessment draft and a breach response checklist.</div><div class="ds-row-arrow">→</div></a>
-                <a class="ds-row" id="vapt" href="/government/#vapt"><div class="ds-row-title">VAPT Awareness and Governance Workshop</div><div class="ds-row-body">3 days for compliance officers, IT and department focal persons. How to scope, approve and act on vulnerability assessments.</div><div class="ds-row-arrow">→</div></a>
-                <a class="ds-row" id="cirp" href="/government/#cirp"><div class="ds-row-title">Incident Response Plan and Ransomware Tabletop</div><div class="ds-row-body">1 day for IT teams and office heads. A draft Computer Incident Response Plan and playbooks, tested in a ransomware tabletop.</div><div class="ds-row-arrow">→</div></a>
-                <a class="ds-row" id="digital-assets" href="/government/#digital-assets"><div class="ds-row-title">Protecting Digital Assets from Cyber Threats</div><div class="ds-row-body">20-hour online course for non-technical government staff.</div><div class="ds-row-arrow">→</div></a>
-                <a class="ds-row" id="executive" href="/government/#executive"><div class="ds-row-title">Executive Briefings on Blockchain and Emerging Technology</div><div class="ds-row-body">Half-day to 1 day for department heads and digital leaders.</div><div class="ds-row-arrow">→</div></a>
+        <div class="ds-tabs" data-tabs>
+            <div class="ds-tablist" role="tablist" aria-label="Services by audience">
+                <button class="ds-tab" role="tab" type="button" id="tab-government" aria-controls="government" aria-selected="true" tabindex="0">Government &amp; LGUs</button>
+                <button class="ds-tab" role="tab" type="button" id="tab-organizations" aria-controls="organizations" aria-selected="false" tabindex="-1">Businesses</button>
+                <button class="ds-tab" role="tab" type="button" id="tab-financial-institutions" aria-controls="financial-institutions" aria-selected="false" tabindex="-1">Financial Institutions</button>
+            </div>
+            <div class="ds-tabpanel" role="tabpanel" id="government" aria-labelledby="tab-government" tabindex="0">
+                <p class="ds-tabpanel-intro">For provincial, city and municipal offices and national agencies. <a href="/government/">Government programs in detail&nbsp;→</a></p>
+                <div class="ds-card-grid">
+                    <article class="ds-svc-card" id="lgu-cybersecurity">
+                        <h3 class="ds-svc-card-title">LGU Cybersecurity Capacity Program</h3>
+                        <div class="ds-svc-card-body">
+                            <p class="ds-svc-card-lead">3 days, on-site, for LGU IT and CERT teams.</p>
+                            <p>Participants leave with incident response basics, VAPT awareness, a maturity baseline and a draft incident response plan. Delivered for the Provincial Government of Davao del Norte (September 1 to 3, 2026).</p>
+                            <a class="ds-svc-card-link" href="/government/#lgu-cybersecurity">Learn more &nbsp;→</a>
+                        </div>
+                    </article>
+                    <article class="ds-svc-card" id="drp">
+                        <h3 class="ds-svc-card-title">ICT Disaster Recovery Planning Workshop</h3>
+                        <div class="ds-svc-card-body">
+                            <p class="ds-svc-card-lead">Half-day to 1 day for offices running critical systems (treasury, assessment, payroll).</p>
+                            <p>Lecture and workshop. Participants build a disaster recovery plan draft. Delivered for treasurers and assessors from across the Province of Davao del Norte.</p>
+                            <a class="ds-svc-card-link" href="/government/#drp">Learn more &nbsp;→</a>
+                        </div>
+                    </article>
+                    <article class="ds-svc-card" id="data-privacy">
+                        <h3 class="ds-svc-card-title">Data Privacy and PIA Workshop</h3>
+                        <div class="ds-svc-card-body">
+                            <p class="ds-svc-card-lead">1 to 2 days for Compliance Officers for Privacy, DPOs, records and HR staff.</p>
+                            <p>Participants leave with a privacy impact assessment draft and a breach response checklist. Delivered for the City Government of Davao.</p>
+                            <!-- TODO(Ferdie): confirm whether this is a separate engagement from the October 27 to 29, 2026 Data Privacy and VAPT Awareness Workshop -->
+                            <a class="ds-svc-card-link" href="/government/#data-privacy">Learn more &nbsp;→</a>
+                        </div>
+                    </article>
+                    <article class="ds-svc-card" id="vapt">
+                        <h3 class="ds-svc-card-title">VAPT Awareness and Governance Workshop</h3>
+                        <div class="ds-svc-card-body">
+                            <p class="ds-svc-card-lead">3 days for compliance officers, IT and department focal persons.</p>
+                            <p>How to scope, approve and act on vulnerability assessments. Delivered for the City Government of Davao (October 27 to 29, 2026, about 95 participants).</p>
+                            <a class="ds-svc-card-link" href="/government/#vapt">Learn more &nbsp;→</a>
+                        </div>
+                    </article>
+                    <article class="ds-svc-card" id="cirp">
+                        <h3 class="ds-svc-card-title">Incident Response Plan and Ransomware Tabletop</h3>
+                        <div class="ds-svc-card-body">
+                            <p class="ds-svc-card-lead">1 day for IT teams and office heads.</p>
+                            <p>Participants draft a Computer Incident Response Plan and incident playbooks, then test them in a live ransomware tabletop exercise. Uses my CIRP Creator and Incident Playbook Creator.</p>
+                            <a class="ds-svc-card-link" href="/government/#cirp">Learn more &nbsp;→</a>
+                        </div>
+                    </article>
+                    <article class="ds-svc-card" id="digital-assets">
+                        <h3 class="ds-svc-card-title">Protecting Digital Assets from Cyber Threats</h3>
+                        <div class="ds-svc-card-body">
+                            <p class="ds-svc-card-lead">20-hour online course for non-technical government staff.</p>
+                            <p>Delivered for DICT Region XI in two batches for Davao del Norte and Davao del Sur participants (October 2026).</p>
+                            <a class="ds-svc-card-link" href="/government/#digital-assets">Learn more &nbsp;→</a>
+                        </div>
+                    </article>
+                    <article class="ds-svc-card" id="executive">
+                        <h3 class="ds-svc-card-title">Executive Briefings on Blockchain and Emerging Technology</h3>
+                        <div class="ds-svc-card-body">
+                            <p class="ds-svc-card-lead">Half-day to 1 day for department heads and digital leaders.</p>
+                            <p>Delivered for the Ministry of Finance, and Budget and Management (MFBM), BARMM, and for DICT Caraga digital leaders.</p>
+                            <a class="ds-svc-card-link" href="/government/#executive">Learn more &nbsp;→</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <div class="ds-tabpanel" role="tabpanel" id="organizations" aria-labelledby="tab-organizations" tabindex="0">
+                <p class="ds-tabpanel-intro">For companies, chambers and associations. <a href="/organizations/">Business offers in detail&nbsp;→</a></p>
+                <div class="ds-card-grid">
+                    <article class="ds-svc-card" id="dpa-essentials">
+                        <h3 class="ds-svc-card-title">Data Privacy Act Essentials</h3>
+                        <div class="ds-svc-card-body">
+                            <p class="ds-svc-card-lead">Half day.</p>
+                            <p>What the Data Privacy Act and NPC issuances expect from your organization, and where to start.</p>
+                            <a class="ds-svc-card-link" href="/organizations/#dpa-essentials">Learn more &nbsp;→</a>
+                        </div>
+                    </article>
+                    <article class="ds-svc-card" id="pia-workshop">
+                        <h3 class="ds-svc-card-title">Privacy Impact Assessment Workshop</h3>
+                        <div class="ds-svc-card-body">
+                            <p class="ds-svc-card-lead">1 day.</p>
+                            <p>Participants map one real process and leave with a working PIA draft.</p>
+                            <a class="ds-svc-card-link" href="/organizations/#pia-workshop">Learn more &nbsp;→</a>
+                        </div>
+                    </article>
+                    <article class="ds-svc-card" id="scam-awareness">
+                        <h3 class="ds-svc-card-title">AI Scams and Business Email Compromise Awareness</h3>
+                        <div class="ds-svc-card-body">
+                            <p class="ds-svc-card-lead">2 to 3 hours.</p>
+                            <p>Deepfake calls, voice phishing and payment fraud, with simple controls staff can apply the same week.</p>
+                            <a class="ds-svc-card-link" href="/organizations/#scam-awareness">Learn more &nbsp;→</a>
+                        </div>
+                    </article>
+                    <article class="ds-svc-card" id="incident-response-smes">
+                        <h3 class="ds-svc-card-title">Incident Response Basics for SMEs</h3>
+                        <div class="ds-svc-card-body">
+                            <p class="ds-svc-card-lead">Half day.</p>
+                            <p>What to do in the first 72 hours of a breach, who to notify and how to document it.</p>
+                            <a class="ds-svc-card-link" href="/organizations/#incident-response-smes">Learn more &nbsp;→</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <div class="ds-tabpanel" role="tabpanel" id="financial-institutions" aria-labelledby="tab-financial-institutions" tabindex="0">
+                <p class="ds-tabpanel-intro">For banks, fintechs and e-wallets. <a href="/financial-institutions/">Financial institutions in detail&nbsp;→</a></p>
+                <div class="ds-card-grid">
+                    <article class="ds-svc-card" id="crypto-aml">
+                        <h3 class="ds-svc-card-title">Crypto AML &amp; Fraud Investigations Training</h3>
+                        <div class="ds-svc-card-body">
+                            <p class="ds-svc-card-lead">Practical training for banks, fintechs, e-wallets, payment companies, fraud teams, AML units, and compliance functions.</p>
+                            <p class="ds-svc-card-label">What&#39;s covered</p>
+                            <ul class="ds-svc-card-list"><li>Wallet behavior &amp; red flags</li><li>Case intake and triage</li><li>Documentation for escalation</li></ul>
+                            <a class="ds-svc-card-link" href="/book/">Ask about this &nbsp;→</a>
+                        </div>
+                    </article>
+                    <article class="ds-svc-card" id="blockchain-forensics">
+                        <h3 class="ds-svc-card-title">Blockchain Forensics &amp; Wallet Tracing Training</h3>
+                        <div class="ds-svc-card-body">
+                            <p class="ds-svc-card-lead">Transaction flows, wallet analysis, exchange exposure, attribution context, evidence handling, and investigation workflows.</p>
+                            <p class="ds-svc-card-label">What&#39;s covered</p>
+                            <ul class="ds-svc-card-list"><li>Transaction flow analysis</li><li>Exchange exposure mapping</li><li>Evidence handling standards</li></ul>
+                            <a class="ds-svc-card-link" href="/book/">Ask about this &nbsp;→</a>
+                        </div>
+                    </article>
+                    <article class="ds-svc-card" id="executive-risk">
+                        <h3 class="ds-svc-card-title">Executive Risk Briefings</h3>
+                        <div class="ds-svc-card-body">
+                            <p class="ds-svc-card-lead">Board, leadership, and risk committee sessions on crypto fraud exposure, digital asset risk, and regulatory readiness.</p>
+                            <p class="ds-svc-card-label">What&#39;s covered</p>
+                            <ul class="ds-svc-card-list"><li>Plain-language risk framing</li><li>Regulatory context</li><li>Board-level Q&amp;A</li></ul>
+                            <a class="ds-svc-card-link" href="/book/">Ask about this &nbsp;→</a>
+                        </div>
+                    </article>
+                    <article class="ds-svc-card" id="workflow-advisory">
+                        <h3 class="ds-svc-card-title">Investigation Workflow Advisory</h3>
+                        <div class="ds-svc-card-body">
+                            <p class="ds-svc-card-lead">Support for intake questions, escalation paths, internal playbooks, evidence handling, and case review practices.</p>
+                            <p class="ds-svc-card-label">What&#39;s covered</p>
+                            <ul class="ds-svc-card-list"><li>Playbook development</li><li>Escalation path design</li><li>Case review practices</li></ul>
+                            <a class="ds-svc-card-link" href="/book/">Ask about this &nbsp;→</a>
+                        </div>
+                    </article>
+                    <article class="ds-svc-card" id="case-evaluation">
+                        <h3 class="ds-svc-card-title">Crypto Case Evaluation Support</h3>
+                        <div class="ds-svc-card-body">
+                            <p class="ds-svc-card-lead">Early review of crypto-related incidents, wallet activity, transaction evidence, and next-step options.</p>
+                            <p class="ds-svc-card-label">What&#39;s covered</p>
+                            <ul class="ds-svc-card-list"><li>Initial wallet &amp; transaction review</li><li>Evidence sufficiency check</li><li>Recommended next steps</li></ul>
+                            <a class="ds-svc-card-link" href="/case-evaluation/">Start a case review &nbsp;→</a>
+                        </div>
+                    </article>
+                    <article class="ds-svc-card" id="speaking">
+                        <h3 class="ds-svc-card-title">Speaking and Professional Briefings</h3>
+                        <div class="ds-svc-card-body">
+                            <p class="ds-svc-card-lead">Keynotes, panels, executive briefings, and conference sessions on cybersecurity, blockchain forensics, and digital asset risk.</p>
+                            <p class="ds-svc-card-label">What&#39;s covered</p>
+                            <ul class="ds-svc-card-list"><li>Keynotes &amp; panel sessions</li><li>Conference briefings</li><li>Custom topic development</li></ul>
+                            <a class="ds-svc-card-link" href="/book/">Ask about this &nbsp;→</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
         </div>
     </section>
-    <section class="ds-section" id="organizations">
-        <div class="ds-section-head">
-            <div>
-                <p class="ds-eyebrow">For companies, chambers and associations</p>
-                <h2>Businesses &amp; organizations</h2>
-            </div>
-            <a href="/organizations/">Business offers in detail &nbsp;→</a>
-        </div>
-        <div class="ds-row-list">
-                <a class="ds-row" id="dpa-essentials" href="/organizations/#dpa-essentials"><div class="ds-row-title">Data Privacy Act Essentials</div><div class="ds-row-body">Half day. What the Data Privacy Act and NPC issuances expect from your organization, and where to start.</div><div class="ds-row-arrow">→</div></a>
-                <a class="ds-row" id="pia-workshop" href="/organizations/#pia-workshop"><div class="ds-row-title">Privacy Impact Assessment Workshop</div><div class="ds-row-body">1 day. Participants map one real process and leave with a working PIA draft.</div><div class="ds-row-arrow">→</div></a>
-                <a class="ds-row" id="scam-awareness" href="/organizations/#scam-awareness"><div class="ds-row-title">AI Scams and Business Email Compromise Awareness</div><div class="ds-row-body">2 to 3 hours. Deepfake calls, voice phishing and payment fraud, with simple controls staff can apply the same week.</div><div class="ds-row-arrow">→</div></a>
-                <a class="ds-row" id="incident-response-smes" href="/organizations/#incident-response-smes"><div class="ds-row-title">Incident Response Basics for SMEs</div><div class="ds-row-body">Half day. What to do in the first 72 hours of a breach, who to notify and how to document it.</div><div class="ds-row-arrow">→</div></a>
-        </div>
-    </section>
-    <section class="ds-section" id="financial-institutions" style="padding-bottom:0">
-        <div class="ds-section-head" style="margin-bottom:0">
-            <div>
-                <p class="ds-eyebrow">For banks, fintechs and e-wallets</p>
-                <h2>Financial institutions</h2>
-            </div>
-            <a href="/financial-institutions/">Financial institutions in detail &nbsp;→</a>
-        </div>
-    </section>
-    <div class="ds-service-row" id="crypto-aml">
-        <div class="ds-num">01</div>
-        <div>
-            <h3>Crypto AML &amp; Fraud Investigations Training</h3>
-            <p class="ds-body">Practical training for banks, fintechs, e-wallets, payment companies, fraud teams, AML units, and compliance functions.</p>
-            <a href="/book/">Ask about this →</a>
-        </div>
-        <div>
-            <div class="ds-covered-label">What's covered</div>
-            <div class="ds-covered-item">Wallet behavior &amp; red flags</div>
-            <div class="ds-covered-item">Case intake and triage</div>
-            <div class="ds-covered-item">Documentation for escalation</div>
-        </div>
-    </div>
-
-    <div class="ds-service-row">
-        <div class="ds-num">02</div>
-        <div>
-            <h3>Blockchain Forensics &amp; Wallet Tracing Training</h3>
-            <p class="ds-body">Transaction flows, wallet analysis, exchange exposure, attribution context, evidence handling, and investigation workflows.</p>
-            <a href="/book/">Ask about this →</a>
-        </div>
-        <div>
-            <div class="ds-covered-label">What's covered</div>
-            <div class="ds-covered-item">Transaction flow analysis</div>
-            <div class="ds-covered-item">Exchange exposure mapping</div>
-            <div class="ds-covered-item">Evidence handling standards</div>
-        </div>
-    </div>
-
-    <div class="ds-service-row">
-        <div class="ds-num">03</div>
-        <div>
-            <h3>Executive Risk Briefings</h3>
-            <p class="ds-body">Board, leadership, and risk committee sessions on crypto fraud exposure, digital asset risk, and regulatory readiness.</p>
-            <a href="/book/">Ask about this →</a>
-        </div>
-        <div>
-            <div class="ds-covered-label">What's covered</div>
-            <div class="ds-covered-item">Plain-language risk framing</div>
-            <div class="ds-covered-item">Regulatory context</div>
-            <div class="ds-covered-item">Board-level Q&amp;A</div>
-        </div>
-    </div>
-
-    <div class="ds-service-row">
-        <div class="ds-num">04</div>
-        <div>
-            <h3>Investigation Workflow Advisory</h3>
-            <p class="ds-body">Support for intake questions, escalation paths, internal playbooks, evidence handling, and case review practices.</p>
-            <a href="/book/">Ask about this →</a>
-        </div>
-        <div>
-            <div class="ds-covered-label">What's covered</div>
-            <div class="ds-covered-item">Playbook development</div>
-            <div class="ds-covered-item">Escalation path design</div>
-            <div class="ds-covered-item">Case review practices</div>
-        </div>
-    </div>
-
-    <div class="ds-service-row">
-        <div class="ds-num">05</div>
-        <div>
-            <h3>Crypto Case Evaluation Support</h3>
-            <p class="ds-body">Early review of crypto-related incidents, wallet activity, transaction evidence, and next-step options.</p>
-            <a href="/case-evaluation/">Start a case review →</a>
-        </div>
-        <div>
-            <div class="ds-covered-label">What's covered</div>
-            <div class="ds-covered-item">Initial wallet &amp; transaction review</div>
-            <div class="ds-covered-item">Evidence sufficiency check</div>
-            <div class="ds-covered-item">Recommended next steps</div>
-        </div>
-    </div>
-
-    <div class="ds-service-row" id="speaking" style="border-bottom:0">
-        <div class="ds-num">06</div>
-        <div>
-            <h3>Speaking and Professional Briefings</h3>
-            <p class="ds-body">Keynotes, panels, executive briefings, and conference sessions on cybersecurity, blockchain forensics, and digital asset risk.</p>
-            <a href="/book/">Ask about this →</a>
-        </div>
-        <div>
-            <div class="ds-covered-label">What's covered</div>
-            <div class="ds-covered-item">Keynotes &amp; panel sessions</div>
-            <div class="ds-covered-item">Conference briefings</div>
-            <div class="ds-covered-item">Custom topic development</div>
-        </div>
-    </div>
 
     <section class="ds-section ds-dark">
         <p class="ds-eyebrow">Format</p>
@@ -182,7 +251,7 @@
     <section class="ds-cta-band">
         <div>
             <h2>Not sure which program fits your team?</h2>
-            <p>Send a short note with your organization and the risks your team is seeing — a fit is easy to figure out from there.</p>
+            <p>Send a short note with your organization and the risks your team is seeing, and I will suggest the right program.</p>
         </div>
         <div class="ds-cta-actions">
             <a class="ds-btn ds-btn-fill" href="/book/">Request a Proposal</a>
@@ -227,6 +296,7 @@
   </div>
 
     <script src="../script.js"></script>
+    <script src="/site-header.js"></script>
     <script
         src="../chat-widget.js"
         data-color="#c9601f"
