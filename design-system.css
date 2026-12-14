@@ -716,3 +716,5 @@ a.ds-badge:hover { transform: translateY(-3px); box-shadow: var(--ds-shadow-card
 /* Tool pages whose body is a centered flex row: give the shared header and footer full rows */
 .ds-shared { flex: 0 0 100%; width: 100%; }
 body:has(> .ds-shared) { flex-wrap: wrap; align-content: flex-start; margin: 0; }
+
+@media (max-width: 900px) { .ds-media-featured .ds-btn { display: block; width: 100%; box-sizing: border-box; text-align: center; } }
