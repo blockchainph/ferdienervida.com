@@ -1,0 +1,88 @@
+{
+ "page": {
+  "chains": [
+   {
+    "display": "753K+",
+    "label": "Ethereum"
+   },
+   {
+    "display": "135K+",
+    "label": "Bitcoin"
+   },
+   {
+    "display": "71K+",
+    "label": "Tron"
+   },
+   {
+    "display": "42K+",
+    "label": "Arbitrum"
+   },
+   {
+    "display": "18K+",
+    "label": "Optimism"
+   }
+  ],
+  "entity_engine": [
+   {
+    "display": "2,900+",
+    "label": "entity profiles"
+   },
+   {
+    "display": "480+",
+    "label": "with an EU MiCA authorisation"
+   },
+   {
+    "display": "590+",
+    "label": "linked to a legal entity (LEI)"
+   },
+   {
+    "display": "3,100+",
+    "label": "cited source documents"
+   }
+  ],
+  "hero": [
+   {
+    "display": "1M+",
+    "label": "addresses labelled"
+   },
+   {
+    "display": "6,800+",
+    "label": "entities with addresses"
+   },
+   {
+    "display": "985K+",
+    "label": "found by clustering heuristics"
+   },
+   {
+    "display": "2,900+",
+    "label": "entity profiles, cited to source"
+   },
+   {
+    "display": "Daily",
+    "label": "runs unattended on a schedule"
+   }
+  ],
+  "heuristics": [
+   {
+    "display": "105K+",
+    "label": "common input ownership"
+   },
+   {
+    "display": "210K+",
+    "label": "deposit address reuse"
+   },
+   {
+    "display": "28K+",
+    "label": "sweep to hot wallet"
+   },
+   {
+    "display": "640K+",
+    "label": "factory creation event"
+   },
+   {
+    "display": "53K+",
+    "label": "collected sources"
+   }
+  ]
+ }
+}

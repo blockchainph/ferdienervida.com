@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labs: Blockchain Address Attribution and Entity Records | Ferdie Nervida</title>
+    <meta name="description" content="Not all labels are made equal. Some tracing tools hide their method, others sit behind pricey subscriptions. So I put AI agents to work and built my own: address attribution and entity records, and every label shows its work.">
+    <link rel="canonical" href="https://ferdienervida.com/labs/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ferdienervida.com/labs/">
+    <meta property="og:title" content="Labs: Blockchain Address Attribution and Entity Records | Ferdie Nervida">
+    <meta property="og:description" content="Not all labels are made equal. Some tracing tools hide their method, others sit behind pricey subscriptions. So I put AI agents to work and built my own: address attribution and entity records, and every label shows its work.">
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../design-system.css">
+    <link rel="stylesheet" href="/labs/research.css">
+    <script src="../analytics-config.js"></script>
+    <script src="../analytics.js"></script>
+</head>
+<body class="ds-page">
+  <a class="ds-skip" href="#main">Skip to content</a>
+  <div class="ds-topbar">
+      <div class="ds-topbar-inner">
+          <a href="mailto:contact@ferdienervida.com"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2 .9V18h16V6.4l-7.4 5.6a1 1 0 0 1-1.2 0L4 6.4ZM18.6 6H5.4L12 11l6.6-5Z"/></svg>contact@ferdienervida.com</a>
+          <a href="https://www.linkedin.com/in/ferdiejamesnervida/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      </div>
+  </div>
+  <header class="ds-header">
+      <div class="ds-header-inner">
+          <a class="ds-brand" href="/">Ferdie Nervida</a>
+          <button class="ds-header-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+          <nav class="ds-header-nav" id="site-menu" aria-label="Main navigation">
+              <ul class="ds-menu">
+                  <li class="has-dd">
+                      <button class="ds-menu-trigger" type="button" aria-expanded="false" aria-controls="dd-who">Who I Work With<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+                      <ul class="ds-dd" id="dd-who">
+                          <li><a href="/government/">Government &amp; LGUs</a></li>
+                          <li><a href="/organizations/">Businesses</a></li>
+                          <li><a href="/financial-institutions/">Financial Institutions</a></li>
+                      </ul>
+                  </li>
+                  <li class="has-dd">
+                      <button class="ds-menu-trigger" type="button" aria-expanded="false" aria-controls="dd-services">Services<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+                      <ul class="ds-dd" id="dd-services">
+                          <li><a href="/services/#government">Government &amp; LGUs</a></li>
+                          <li><a href="/services/#organizations">Businesses</a></li>
+                          <li><a href="/services/#financial-institutions">Financial Institutions</a></li>
+                          <li><a href="/services/">All services</a></li>
+                      </ul>
+                  </li>
+                  <li><a class="ds-menu-link" href="/past-engagements/">Engagements</a></li>
+                  <li><a class="ds-menu-link" href="/tools/">Tools</a></li>
+                  <li><a class="ds-menu-link is-active" href="/labs/" aria-current="page">Labs</a></li>
+                  <li><a class="ds-menu-link" href="/blog/">Insights</a></li>
+                  <li class="has-dd">
+                      <button class="ds-menu-trigger" type="button" aria-expanded="false" aria-controls="dd-about">About<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+                      <ul class="ds-dd" id="dd-about">
+                          <li><a href="/media-recognition/">Media &amp; Recognition</a></li>
+                          <li><a href="/reviews/">Reviews</a></li>
+                      </ul>
+                  </li>
+                  <li class="ds-menu-cta"><a class="ds-btn ds-btn-fill ds-btn-sm" href="/book/">Request Proposal</a></li>
+              </ul>
+          </nav>
+      </div>
+  </header>
+  <div class="ds-wrap">
+    <span id="main"></span>
+
+        <main id="labs">
+        <section class="re-hero ds-dark" aria-labelledby="re-title">
+            <svg class="re-hero-graph" aria-hidden="true" focusable="false" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice"><line x1="466" y1="115" x2="490" y2="40" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="466" y1="115" x2="301" y2="123" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="937" y1="55" x2="974" y2="41" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="937" y1="55" x2="884" y2="113" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="772" y1="278" x2="831" y2="301" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="772" y1="278" x2="835" y2="347" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="84" y1="386" x2="116" y2="341" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="84" y1="386" x2="32" y2="351" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="54" y1="330" x2="32" y2="351" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="54" y1="330" x2="6" y2="318" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="101" y1="69" x2="90" y2="51" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="101" y1="69" x2="86" y2="157" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="611" y1="628" x2="602" y2="575" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="611" y1="628" x2="563" y2="662" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="178" y1="170" x2="186" y2="188" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="178" y1="170" x2="254" y2="176" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="904" y1="720" x2="932" y2="755" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="904" y1="720" x2="791" y2="671" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="831" y1="301" x2="835" y2="347" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="1406" y1="35" x2="1411" y2="90" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="1406" y1="35" x2="1379" y2="115" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="1236" y1="220" x2="1261" y2="238" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="1236" y1="220" x2="1184" y2="216" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="208" y1="90" x2="242" y2="89" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="208" y1="90" x2="178" y2="170" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="444" y1="620" x2="517" y2="672" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="444" y1="620" x2="563" y2="662" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="260" y1="442" x2="219" y2="372" stroke="#B3402A" stroke-width="1.4" opacity="0.75"/><line x1="260" y1="442" x2="351" y2="437" stroke="#B3402A" stroke-width="1.4" opacity="0.75"/><line x1="920" y1="283" x2="980" y2="325" stroke="#B3402A" stroke-width="1.4" opacity="0.75"/><line x1="920" y1="283" x2="831" y2="301" stroke="#B3402A" stroke-width="1.4" opacity="0.75"/><line x1="789" y1="48" x2="884" y2="113" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="789" y1="48" x2="937" y2="55" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="86" y1="157" x2="178" y2="170" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="980" y1="325" x2="1050" y2="219" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="452" y1="445" x2="532" y2="430" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="452" y1="445" x2="351" y2="437" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="653" y1="228" x2="565" y2="303" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="653" y1="228" x2="772" y2="278" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="1144" y1="531" x2="1101" y2="435" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="1144" y1="531" x2="1180" y2="657" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="351" y1="437" x2="336" y2="369" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="756" y1="665" x2="791" y2="671" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="756" y1="665" x2="611" y2="628" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="1050" y1="219" x2="1184" y2="216" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="1411" y1="90" x2="1379" y2="115" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="602" y1="575" x2="556" y2="508" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="219" y1="372" x2="116" y2="341" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="56" y1="508" x2="87" y2="533" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="56" y1="508" x2="85" y2="584" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="1101" y1="435" x2="1001" y2="452" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="1261" y1="238" x2="1184" y2="216" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="1001" y1="452" x2="980" y2="325" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="1210" y1="718" x2="1180" y2="657" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="1210" y1="718" x2="1259" y2="606" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="683" y1="505" x2="742" y2="469" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="683" y1="505" x2="602" y2="575" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="87" y1="533" x2="85" y2="584" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="932" y1="755" x2="791" y2="671" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="556" y1="508" x2="532" y2="430" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="32" y1="351" x2="6" y2="318" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="242" y1="89" x2="301" y2="123" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="186" y1="188" x2="254" y2="176" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="563" y1="662" x2="517" y2="672" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="116" y1="341" x2="54" y2="330" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="1180" y1="657" x2="1259" y2="606" stroke="#B3402A" stroke-width="1.4" opacity="0.75"/><line x1="401" y1="316" x2="363" y2="264" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="401" y1="316" x2="336" y2="369" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="254" y1="176" x2="301" y2="123" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="848" y1="200" x2="884" y2="113" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="848" y1="200" x2="831" y2="301" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="1372" y1="525" x2="1295" y2="593" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="1372" y1="525" x2="1259" y2="606" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="742" y1="469" x2="835" y2="347" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="974" y1="41" x2="884" y2="113" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="1295" y1="593" x2="1259" y2="606" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="565" y1="303" x2="532" y2="430" stroke="#B3402A" stroke-width="1.4" opacity="0.75"/><line x1="149" y1="482" x2="87" y2="533" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="149" y1="482" x2="56" y2="508" stroke="#B3402A" stroke-width="1.4" opacity="0.75"/><line x1="90" y1="51" x2="86" y2="157" stroke="#B3402A" stroke-width="1.4" opacity="0.75"/><line x1="490" y1="40" x2="301" y2="123" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="0" y1="115" x2="86" y2="157" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="0" y1="115" x2="90" y2="51" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="146" y1="276" x2="116" y2="341" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="146" y1="276" x2="186" y2="188" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="37" y1="664" x2="85" y2="584" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="37" y1="664" x2="87" y2="533" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><line x1="363" y1="264" x2="336" y2="369" stroke="#3A4A5C" stroke-width="1" opacity="0.45"/><circle cx="466" cy="115" r="3" fill="#5B6E84" opacity=".8"/><circle cx="937" cy="55" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="772" cy="278" r="2" fill="#5B6E84" opacity=".8"/><circle cx="84" cy="386" r="3" fill="#5B6E84" opacity=".8"/><circle cx="54" cy="330" r="3" fill="#5B6E84" opacity=".8"/><circle cx="101" cy="69" r="2" fill="#5B6E84" opacity=".8"/><circle cx="611" cy="628" r="3" fill="#5B6E84" opacity=".8"/><circle cx="178" cy="170" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="904" cy="720" r="3" fill="#5B6E84" opacity=".8"/><circle cx="831" cy="301" r="2" fill="#5B6E84" opacity=".8"/><circle cx="1406" cy="35" r="3" fill="#5B6E84" opacity=".8"/><circle cx="1236" cy="220" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="208" cy="90" r="3" fill="#5B6E84" opacity=".8"/><circle cx="444" cy="620" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="260" cy="442" r="9" fill="#B3402A" opacity=".18"/><circle cx="260" cy="442" r="3.6" fill="#D9573A"/><circle cx="920" cy="283" r="9" fill="#B3402A" opacity=".18"/><circle cx="920" cy="283" r="3.6" fill="#D9573A"/><circle cx="789" cy="48" r="2" fill="#5B6E84" opacity=".8"/><circle cx="86" cy="157" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="980" cy="325" r="2" fill="#5B6E84" opacity=".8"/><circle cx="452" cy="445" r="3" fill="#5B6E84" opacity=".8"/><circle cx="653" cy="228" r="3" fill="#5B6E84" opacity=".8"/><circle cx="1144" cy="531" r="3" fill="#5B6E84" opacity=".8"/><circle cx="351" cy="437" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="756" cy="665" r="3" fill="#5B6E84" opacity=".8"/><circle cx="1050" cy="219" r="2" fill="#5B6E84" opacity=".8"/><circle cx="1411" cy="90" r="3" fill="#5B6E84" opacity=".8"/><circle cx="602" cy="575" r="2" fill="#5B6E84" opacity=".8"/><circle cx="219" cy="372" r="2" fill="#5B6E84" opacity=".8"/><circle cx="56" cy="508" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="1101" cy="435" r="3" fill="#5B6E84" opacity=".8"/><circle cx="1261" cy="238" r="2" fill="#5B6E84" opacity=".8"/><circle cx="1001" cy="452" r="2" fill="#5B6E84" opacity=".8"/><circle cx="835" cy="347" r="3" fill="#5B6E84" opacity=".8"/><circle cx="1210" cy="718" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="683" cy="505" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="87" cy="533" r="3" fill="#5B6E84" opacity=".8"/><circle cx="932" cy="755" r="2" fill="#5B6E84" opacity=".8"/><circle cx="1184" cy="216" r="2" fill="#5B6E84" opacity=".8"/><circle cx="556" cy="508" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="32" cy="351" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="242" cy="89" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="85" cy="584" r="2" fill="#5B6E84" opacity=".8"/><circle cx="186" cy="188" r="3" fill="#5B6E84" opacity=".8"/><circle cx="563" cy="662" r="3" fill="#5B6E84" opacity=".8"/><circle cx="116" cy="341" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="791" cy="671" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="1180" cy="657" r="9" fill="#B3402A" opacity=".18"/><circle cx="1180" cy="657" r="3.6" fill="#D9573A"/><circle cx="401" cy="316" r="3" fill="#5B6E84" opacity=".8"/><circle cx="517" cy="672" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="1379" cy="115" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="254" cy="176" r="2" fill="#5B6E84" opacity=".8"/><circle cx="336" cy="369" r="2" fill="#5B6E84" opacity=".8"/><circle cx="848" cy="200" r="2" fill="#5B6E84" opacity=".8"/><circle cx="6" cy="318" r="2" fill="#5B6E84" opacity=".8"/><circle cx="532" cy="430" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="1372" cy="525" r="2" fill="#5B6E84" opacity=".8"/><circle cx="742" cy="469" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="974" cy="41" r="2" fill="#5B6E84" opacity=".8"/><circle cx="1295" cy="593" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="1259" cy="606" r="9" fill="#B3402A" opacity=".18"/><circle cx="1259" cy="606" r="3.6" fill="#D9573A"/><circle cx="565" cy="303" r="9" fill="#B3402A" opacity=".18"/><circle cx="565" cy="303" r="3.6" fill="#D9573A"/><circle cx="149" cy="482" r="9" fill="#B3402A" opacity=".18"/><circle cx="149" cy="482" r="3.6" fill="#D9573A"/><circle cx="90" cy="51" r="9" fill="#B3402A" opacity=".18"/><circle cx="90" cy="51" r="3.6" fill="#D9573A"/><circle cx="301" cy="123" r="3" fill="#5B6E84" opacity=".8"/><circle cx="490" cy="40" r="3" fill="#5B6E84" opacity=".8"/><circle cx="0" cy="115" r="2" fill="#5B6E84" opacity=".8"/><circle cx="146" cy="276" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="37" cy="664" r="3" fill="#5B6E84" opacity=".8"/><circle cx="884" cy="113" r="2.5" fill="#5B6E84" opacity=".8"/><circle cx="363" cy="264" r="3" fill="#5B6E84" opacity=".8"/></svg>
+            <div>
+                <p class="ds-eyebrow">Side projects from my casework</p>
+                <h1 id="re-title">Not all labels are <em class="ds-hl">made equal</em>.</h1>
+                <p class="re-hero-lead">Some tracing tools hide their method. Others sit behind pricey subscriptions. So I put AI agents to work and built my own for my cases. Every label shows its work.</p>
+                <div class="ds-hero-actions">
+                    <a class="ds-btn ds-btn-fill" href="#contact" data-topic="sample">Request a sample</a>
+                    <a class="ds-btn ds-btn-outline-light" href="#attribution">See how it works</a>
+                </div>
+            </div>
+            <div class="re-sample" id="sample" data-tabs>
+                <div class="re-search-tabs" role="tablist" aria-label="Sample records">
+                    <button class="re-search-tab" role="tab" type="button" id="re-tab-entity" aria-controls="re-sample-entity" aria-selected="true">Entity record</button>
+                    <button class="re-search-tab" role="tab" type="button" id="re-tab-address" aria-controls="re-sample-address" aria-selected="false" tabindex="-1">Address label</button>
+                </div>
+                <div class="re-sample-panel" role="tabpanel" id="re-sample-entity" aria-labelledby="re-tab-entity" tabindex="0">
+                    <div class="re-result-head">
+                        <div>
+                            <div class="re-result-name">GARANTEX EUROPE OU</div>
+                            <div class="re-result-meta">Centralised exchange &middot; Estonia, Russia</div>
+                        </div>
+                        <div class="re-chips"><span class="re-chip re-chip-sanction">OFAC CYBER4</span><span class="re-chip re-chip-sanction">EU sanctions</span></div>
+                    </div>
+                    <dl class="re-facts">
+                        <dt>About</dt><dd>Russian cryptocurrency exchange, founded 2019 <span class="re-src">Wikidata</span></dd>
+                        <dt>Sanctions</dt><dd>OFAC SDN list, entry 36025 <span class="re-src">OFAC</span> &middot; EU consolidated list <span class="re-src">EU</span></dd>
+                        <dt>Enforcement</dt><dd>&ldquo;Garantex Cryptocurrency Exchange Disrupted in International Operation&rdquo; <span class="re-src">U.S. Justice Dept.</span></dd>
+                    </dl>
+                    <div class="re-locked" aria-label="In the full record">
+                        <p class="re-locked-title">In the full record</p>
+                        <ul>
+                            <li><span class="re-blur" aria-hidden="true"></span>All 13 public addresses, each with evidence</li>
+                            <li><span class="re-blur" aria-hidden="true"></span>Listed aliases and identifiers</li>
+                            <li><span class="re-blur" aria-hidden="true"></span>Full source list (7 sources)</li>
+                        </ul>
+                    </div>
+                    <p class="re-result-note">Observations from public sources, not an official screening.</p>
+                </div>
+                <div class="re-sample-panel" role="tabpanel" id="re-sample-address" aria-labelledby="re-tab-address" tabindex="0">
+                    <div class="re-result-name re-mono">0x7FF9cFad3877F21d41Da833E2F775dB0569eE3D9</div>
+                    <dl class="re-facts">
+                        <dt>Entity</dt><dd>GARANTEX EUROPE OU</dd>
+                        <dt>Chain</dt><dd>Ethereum</dd>
+                        <dt>Grade</dt><dd>Listed</dd>
+                        <dt>Method</dt><dd>OFAC SDN list</dd>
+                        <dt>Evidence</dt><dd>OFAC SDN entry 36025, program CYBER4 <span class="re-src">OFAC</span></dd>
+                    </dl>
+                    <div class="re-locked" aria-label="In the full record">
+                        <p class="re-locked-title">In the full record</p>
+                        <ul>
+                            <li><span class="re-blur" aria-hidden="true"></span>Every other address tied to this entity</li>
+                            <li><span class="re-blur" aria-hidden="true"></span>How each label was reached, step by step</li>
+                            <li><span class="re-blur" aria-hidden="true"></span>Inferred labels, shared on request</li>
+                        </ul>
+                    </div>
+                    <p class="re-result-note">Observations from public sources, not an official screening.</p>
+                </div>
+                <div class="re-sample-cta">
+                    <a class="ds-btn ds-btn-fill" href="#contact" data-topic="sample">Request a sample for your case</a>
+                </div>
+            </div>
+            <div class="re-engines" aria-label="The two engines">
+                <a class="re-engine" href="#attribution">
+                    <p class="re-engine-eyebrow">Engine 1 &middot; Address attribution</p>
+                    <h2 class="re-engine-title">Addresses labelled. Method shown.</h2>
+                    <dl class="re-engine-stats">
+                        <div><dd data-stat="page.hero.0">&nbsp;</dd><dt>addresses labelled</dt></div>
+                        <div><dd data-stat="page.hero.2">&nbsp;</dd><dt>found by clustering heuristics</dt></div>
+                        <div><dd data-stat="page.hero.1">&nbsp;</dd><dt>entities with addresses</dt></div>
+                    </dl>
+                    <span class="re-engine-link">See how&nbsp;&rarr;</span>
+                </a>
+                <a class="re-engine" href="#entities">
+                    <p class="re-engine-eyebrow">Engine 2 &middot; Entity records <span class="re-badge re-badge-light">Work in progress</span></p>
+                    <h2 class="re-engine-title">Entities documented. Sources cited.</h2>
+                    <dl class="re-engine-stats">
+                        <div><dd data-stat="page.entity_engine.0">&nbsp;</dd><dt>entity profiles, cited to source</dt></div>
+                        <div><dd data-stat="page.entity_engine.3">&nbsp;</dd><dt>cited source documents</dt></div>
+                        <div><dd data-stat="page.entity_engine.2">&nbsp;</dd><dt>linked to a legal entity (LEI)</dt></div>
+                    </dl>
+                    <span class="re-engine-link">See what&#39;s inside&nbsp;&rarr;</span>
+                </a>
+                <p class="re-growing">&hellip;and growing every day.</p>
+            </div>
+        </section>
+
+        <section class="ds-section" id="attribution">
+            <div class="ds-heading">
+                <p class="ds-eyebrow">Engine 1 &middot; Address attribution</p>
+                <h2>From a handful of known wallets to <em class="ds-hl"><span data-stat="page.hero.0">over a million</span> labelled addresses</em></h2>
+                <p>It starts from addresses a source states: OFAC designations, public explorer name tags, addresses shown on crawled websites and contract deployments published on GitHub. Then it follows the chain to the addresses linked to those wallets.</p>
+            </div>
+            <div class="re-engine-grid">
+                <div class="re-table-wrap">
+                    <table class="re-table">
+                        <thead><tr><th scope="col">Heuristic</th><th scope="col">How it links addresses</th><th scope="col">Addresses</th></tr></thead>
+                        <tbody>
+                            <tr><td>Common-input ownership</td><td>Bitcoin: inputs spent together in one transaction are treated as one wallet. CoinJoin-shaped transactions are skipped.</td><td data-stat="page.heuristics.0">&nbsp;</td></tr>
+                            <tr><td>Deposit address reuse</td><td>EVM chains: addresses that forward funds to a known exchange hot wallet are treated as that exchange&#39;s deposit addresses.</td><td data-stat="page.heuristics.1">&nbsp;</td></tr>
+                            <tr><td>Sweep to hot wallet</td><td>Deposit addresses consolidated into a labelled hot wallet in one sweep.</td><td data-stat="page.heuristics.2">&nbsp;</td></tr>
+                            <tr><td>Factory creation events</td><td>Contracts created by a protocol&#39;s known factory are attributed to that protocol.</td><td data-stat="page.heuristics.3">&nbsp;</td></tr>
+                            <tr><td>Collected sources</td><td>OFAC, explorer name tags, website displays, GitHub deployments.</td><td data-stat="page.heuristics.4">&nbsp;</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="re-side">
+                    <div class="re-card">
+                        <h3>Addresses by chain</h3>
+                        <div class="re-bars" data-chain-bars></div>
+                        <p class="re-card-note">Clustering runs on these five. Source labels cover more networks, and growing.</p>
+                    </div>
+                    <div class="re-card">
+                        <h3>Safeguards</h3>
+                        <ul>
+                            <li>A cluster that reaches another entity&#39;s label stops and goes to review.</li>
+                            <li>Clusters grown from low-confidence seeds are held for review when they get large.</li>
+                            <li>Confidence is inherited: a link through a medium-confidence address stays medium.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="re-roadmap">
+                <span class="re-roadmap-label">On the roadmap</span>
+                <span class="re-chip">Same-public-key reuse across address formats</span>
+                <span class="re-chip">Change-address detection</span>
+                <span class="re-chip">More EVM chains</span>
+            </div>
+        </section>
+
+        <section class="ds-section ds-band-white" id="lookup">
+            <div class="ds-split ds-split-90-110">
+                <div>
+                    <p class="ds-eyebrow">Address label</p>
+                    <h2>What every label <em class="ds-hl">carries</em></h2>
+                    <p>Which entity, how it was reached, how sure it is, and the evidence behind it. Samples show listed labels; inferred labels and full records are shared on request.</p>
+                </div>
+<pre class="re-code re-mono" aria-label="Example lookup result"><code>{
+  <span class="k">"address"</span>: <span class="s">"0x7FF9cFad3877F21d41Da833E2F775dB0569eE3D9"</span>,
+  <span class="k">"chain"</span>: <span class="s">"ETH"</span>,
+  <span class="k">"entity"</span>: <span class="s">"Garantex"</span>,
+  <span class="k">"grade"</span>: <span class="s">"listed"</span>,
+  <span class="k">"method"</span>: <span class="s">"ofac_sdn"</span>,
+  <span class="k">"evidence"</span>: <span class="s">"OFAC SDN entry 36025, programs CYBER4"</span>
+}</code></pre>
+            </div>
+        </section>
+
+        <section class="ds-section" id="entities">
+            <div class="ds-heading">
+                <p class="ds-eyebrow">Engine 2 &middot; Entity records <span class="re-badge">Work in progress</span></p>
+                <h2>Who&#39;s behind the label, from <em class="ds-hl">public records</em></h2>
+                <p>For each VASP, OTC desk, mixer, darknet market or threat group: its licences, legal entities, sanctions entries, enforcement actions and websites. Every value keeps its source, retrieval date and confidence. The engine reports what a source states, never ownership or intent.</p>
+            </div>
+            <dl class="re-statgrid">
+                <div><dd data-stat="page.entity_engine.0">&nbsp;</dd><dt>entity profiles</dt></div>
+                <div><dd data-stat="page.entity_engine.1">&nbsp;</dd><dt>with an EU MiCA authorisation</dt></div>
+                <div><dd data-stat="page.entity_engine.2">&nbsp;</dd><dt>linked to a legal entity (LEI)</dt></div>
+                <div><dd data-stat="page.entity_engine.3">&nbsp;</dd><dt>cited source documents</dt></div>
+            </dl>
+            <p class="re-growing">&hellip;and growing as new sources are added.</p>
+            <p style="font-size:15px;color:var(--ds-text-muted);margin:12px 0 0">Sources: OFAC, EU sanctions list, ESMA MiCA register, GLEIF, CFTC, U.S. Justice Department, MITRE ATT&amp;CK, Wikidata, DNS and the Internet Archive.</p>
+        </section>
+
+        <section class="ds-section ds-band-white" id="principles">
+            <div class="ds-heading">
+                <h2>How I <em class="ds-hl">work</em></h2>
+            </div>
+            <div class="ds-format-grid ds-format-grid-4">
+                <div class="ds-format-item"><div class="ds-item-title">Public sources only</div><div class="ds-item-body">Registers, government lists, official APIs and the chain itself. No proprietary vendor data.</div></div>
+                <div class="ds-format-item"><div class="ds-item-title">Method on every label</div><div class="ds-item-body">Each address carries the heuristic or source that put it there, so an analyst can check it.</div></div>
+                <div class="ds-format-item"><div class="ds-item-title">Observations, not verdicts</div><div class="ds-item-body">No record found does not mean clean. Same-name hits on a sanctions list are held for review.</div></div>
+                <div class="ds-format-item"><div class="ds-item-title">Built with AI, run without it</div><div class="ds-item-body">AI coding agents helped me write the engines. The engines themselves use fixed heuristics and cited public sources. No AI decides a label.</div></div>
+            </div>
+        </section>
+
+        <section class="ds-section ds-dark" id="contact">
+            <div class="re-contact">
+                <div>
+                    <p class="ds-eyebrow">Let&#39;s talk</p>
+                    <h2 style="color:#fff;font-size:clamp(30px,3.6vw,44px);line-height:1.12;margin:0 0 18px">Building something <em class="ds-hl">similar</em>?</h2>
+                    <p style="font-size:18px;line-height:1.65;margin:0">Investigating crypto cases, researching attribution or building tracing tools? Ask for a sample for your case, or let&#39;s compare notes.</p>
+                </div>
+                <form class="re-form" id="re-contact-form" novalidate>
+                    <div><label for="re-name">Name</label><input id="re-name" name="name" type="text" autocomplete="name" required></div>
+                    <div><label for="re-email">Work email</label><input id="re-email" name="email" type="email" autocomplete="email" required></div>
+                    <div><label for="re-work">What are you working on? <span>(optional)</span></label><textarea id="re-work" name="work"></textarea></div>
+                    <p class="re-form-error" role="alert" hidden></p>
+                    <button class="ds-btn ds-btn-fill" type="submit">Book a call</button>
+                    <p class="re-form-note">Opens your email app, ready to send. Rather pick a time? <a href="https://calendly.com/contact-ferdienervida/30min" target="_blank" rel="noreferrer">Book a discovery call</a>. <a href="/privacy/">Privacy notice</a>.</p>
+                </form>
+            </div>
+        </section>
+
+        <div class="re-pagefoot">
+            <p>Public sources and official APIs only. No proprietary vendor data. Sanctions results are not an official screening and not legal advice: check the list itself before acting. Charges in press releases are allegations. MITRE ATT&amp;CK&reg; is a registered trademark of The MITRE Corporation.</p>
+            <p><a href="#contact" data-topic="corrections">Corrections and takedown requests</a></p>
+        </div>
+    </main>
+
+    <footer class="ds-footer">
+        <div>
+            <div class="ds-footer-brand">Ferdie James Nervida</div>
+            <p>Cybersecurity, data privacy and digital risk training and advisory for government offices, LGUs, businesses and financial institutions.</p>
+            <div class="ds-footer-social">
+                <a href="https://www.linkedin.com/in/ferdiejamesnervida/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                <a href="https://www.facebook.com/ferdiejamesnervida" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+                <a href="https://t.me/FerdieCPS" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+                <a href="https://wa.me/639994544441" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+                <a href="viber://chat?number=%2B639994544441" target="_blank" rel="noopener" aria-label="Viber"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.302 4.187.696 6.7.633 9.817.57 12.933.488 18.776 6.12 20.36h.003l-.004 2.416s-.037.977.61 1.177c.777.242 1.234-.5 1.98-1.302.407-.44.972-1.084 1.397-1.58 3.85.326 6.812-.416 7.15-.525.776-.252 5.176-.816 5.892-6.657.74-6.02-.36-9.83-2.34-11.546-.596-.55-3.006-2.3-8.375-2.323 0 0-.395-.025-1.037-.017zm.058 1.693c.545-.004.88.017.88.017 4.542.02 6.717 1.388 7.222 1.846 1.675 1.435 2.53 4.868 1.906 9.897v.002c-.604 4.878-4.174 5.184-4.832 5.395-.28.09-2.882.737-6.153.524 0 0-2.436 2.94-3.197 3.704-.12.12-.26.167-.352.144-.13-.033-.166-.188-.165-.414l.02-4.018c-4.762-1.32-4.485-6.292-4.43-8.895.054-2.604.543-4.738 1.996-6.173 1.96-1.773 5.474-2.018 7.11-2.03zm.38 2.602c-.167 0-.303.135-.304.302 0 .167.133.303.3.305 1.624.01 2.946.537 4.028 1.592 1.073 1.046 1.62 2.468 1.633 4.334.002.167.14.3.307.3.166-.002.3-.138.3-.304-.014-1.984-.618-3.596-1.816-4.764-1.19-1.16-2.692-1.753-4.447-1.765zm-3.96.695c-.19-.032-.4.005-.616.117l-.01.002c-.43.247-.816.562-1.146.932-.002.004-.006.004-.008.008-.267.323-.42.638-.46.948-.008.046-.01.093-.007.14 0 .136.022.27.065.4l.013.01c.135.48.473 1.276 1.205 2.604.42.768.903 1.5 1.446 2.186.27.344.56.673.87.984l.132.132c.31.308.64.6.984.87.686.543 1.418 1.027 2.186 1.447 1.328.733 2.126 1.07 2.604 1.206l.01.014c.13.042.265.064.402.063.046.002.092 0 .138-.008.31-.036.627-.19.948-.46.004 0 .003-.002.008-.005.37-.33.683-.72.93-1.148l.003-.01c.225-.432.15-.842-.18-1.12-.004 0-.698-.58-1.037-.83-.36-.255-.73-.492-1.113-.71-.51-.285-1.032-.106-1.248.174l-.447.564c-.23.283-.657.246-.657.246-3.12-.796-3.955-3.955-3.955-3.955s-.037-.426.248-.656l.563-.448c.277-.215.456-.737.17-1.248-.217-.383-.454-.756-.71-1.115-.25-.34-.826-1.033-.83-1.035-.137-.165-.31-.265-.502-.297zm4.49.88c-.158.002-.29.124-.3.282-.01.167.115.312.282.324 1.16.085 2.017.466 2.645 1.15.63.688.93 1.524.906 2.57-.002.168.13.306.3.31.166.003.305-.13.31-.297.025-1.175-.334-2.193-1.067-2.994-.74-.81-1.777-1.253-3.05-1.346h-.024zm.463 1.63c-.16.002-.29.127-.3.287-.008.167.12.31.288.32.523.028.875.175 1.113.422.24.245.388.62.416 1.164.01.167.15.295.318.287.167-.008.295-.15.287-.317-.03-.644-.215-1.178-.58-1.557-.367-.378-.893-.574-1.52-.607h-.018z"/></svg></a>
+            </div>
+        </div>
+        <div>
+            <div class="ds-footer-col-label">Quick links</div>
+            <div class="ds-footer-links">
+                <a href="/government/">Government &amp; LGUs</a>
+                <a href="/organizations/">Businesses</a>
+                <a href="/financial-institutions/">Financial Institutions</a>
+                <a href="/services/">Services</a>
+                <a href="/past-engagements/">Past Engagements</a>
+                <a href="/tools/">Tools</a>
+                <a href="/media-recognition/">Media &amp; Recognition</a>
+                <a href="/reviews/">Reviews</a>
+                <a href="/privacy/">Privacy Notice</a>
+            </div>
+        </div>
+        <div class="ds-footer-contact">
+            <div class="ds-footer-col-label">Quick contact</div>
+            <p>For training, speaking, or case inquiries:</p>
+            <a href="mailto:contact@ferdienervida.com">contact@ferdienervida.com</a>
+            <p class="ds-response">Response within 24 hours</p>
+        </div>
+    </footer>
+    <div class="ds-copyright"><span>© 2026 Ferdie James Nervida. All rights reserved. &middot; Strategic Advisor | Cybersecurity, Data Privacy and Digital Risk<!-- TODO(Ferdie): confirm final professional title; must match LinkedIn and email signature --></span><a class="ds-bir-badge" href="https://verify.bir.gov.ph/correspondence/65303cf4a145437897a3a455068ef5ad" target="_blank" rel="noopener" aria-label="BIR registration 2026, RSN 132RC20260000009120 (verify on bir.gov.ph)"><img src="/bir-registration-2026.png" alt="BIR Registered 2026, RSN 132RC20260000009120" loading="lazy"></a></div>
+  </div>
+
+    <script src="../script.js"></script>
+    <script src="/site-header.js"></script>
+    <script src="/labs/research.js"></script>
+    <script
+        src="../chat-widget.js"
+        data-color="#c9601f"
+        data-welcome="Hi! How can I help you today?"
+        data-api="https://ferdie-chat-backend.vercel.app/api/chat"
+        data-handoff-api="https://ferdie-chat-backend.vercel.app/api/chat"
+    ></script>
+</body>
+</html>
