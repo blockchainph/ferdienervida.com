@@ -102,7 +102,7 @@
                     <div class="re-locked" aria-label="In the full record">
                         <p class="re-locked-title">In the full record</p>
                         <ul>
-                            <li><span class="re-blur" aria-hidden="true"></span>All 13 public addresses, each with evidence</li>
+                            <li><span class="re-blur" aria-hidden="true"></span>All 12 public addresses, each with evidence</li>
                             <li><span class="re-blur" aria-hidden="true"></span>Listed aliases and identifiers</li>
                             <li><span class="re-blur" aria-hidden="true"></span>Full source list (7 sources)</li>
                         </ul>
@@ -116,7 +116,7 @@
                         <dt>Chain</dt><dd>Ethereum</dd>
                         <dt>Grade</dt><dd>Listed</dd>
                         <dt>Method</dt><dd>OFAC SDN list</dd>
-                        <dt>Evidence</dt><dd>OFAC SDN entry 36025, program CYBER4 <span class="re-src">OFAC</span></dd>
+                        <dt>Evidence</dt><dd>OFAC SDN entry 36025, programs CYBER4, RUSSIA-EO14024 <span class="re-src">OFAC</span></dd>
                     </dl>
                     <div class="re-locked" aria-label="In the full record">
                         <p class="re-locked-title">In the full record</p>
@@ -137,9 +137,9 @@
                     <p class="re-engine-eyebrow">Engine 1 &middot; Address attribution</p>
                     <h2 class="re-engine-title">Addresses labelled. Method shown.</h2>
                     <dl class="re-engine-stats">
-                        <div><dd data-stat="page.hero.0">&nbsp;</dd><dt>addresses labelled</dt></div>
-                        <div><dd data-stat="page.hero.2">&nbsp;</dd><dt>found by clustering heuristics</dt></div>
-                        <div><dd data-stat="page.hero.1">&nbsp;</dd><dt>entities with addresses</dt></div>
+                        <div><dd data-stat="page.hero.0">1M+</dd><dt>addresses labelled</dt></div>
+                        <div><dd data-stat="page.hero.2">985K+</dd><dt>found by clustering heuristics</dt></div>
+                        <div><dd data-stat="page.hero.1">6,800+</dd><dt>entities with addresses</dt></div>
                     </dl>
                     <span class="re-engine-link">See how&nbsp;&rarr;</span>
                 </a>
@@ -147,9 +147,9 @@
                     <p class="re-engine-eyebrow">Engine 2 &middot; Entity records <span class="re-badge re-badge-light">Work in progress</span></p>
                     <h2 class="re-engine-title">Entities documented. Sources cited.</h2>
                     <dl class="re-engine-stats">
-                        <div><dd data-stat="page.entity_engine.0">&nbsp;</dd><dt>entity profiles, cited to source</dt></div>
-                        <div><dd data-stat="page.entity_engine.3">&nbsp;</dd><dt>cited source documents</dt></div>
-                        <div><dd data-stat="page.entity_engine.2">&nbsp;</dd><dt>linked to a legal entity (LEI)</dt></div>
+                        <div><dd data-stat="page.entity_engine.0">2,900+</dd><dt>entity profiles, cited to source</dt></div>
+                        <div><dd data-stat="page.entity_engine.3">3,100+</dd><dt>cited source documents</dt></div>
+                        <div><dd data-stat="page.entity_engine.2">590+</dd><dt>linked to a legal entity (LEI)</dt></div>
                     </dl>
                     <span class="re-engine-link">See what&#39;s inside&nbsp;&rarr;</span>
                 </a>
@@ -160,7 +160,7 @@
         <section class="ds-section" id="attribution">
             <div class="ds-heading">
                 <p class="ds-eyebrow">Engine 1 &middot; Address attribution</p>
-                <h2>From a handful of known wallets to <em class="ds-hl"><span data-stat="page.hero.0">over a million</span> labelled addresses</em></h2>
+                <h2>From a handful of known wallets to <em class="ds-hl"><span data-stat="page.hero.0">1M+</span> labelled addresses</em></h2>
                 <p>It starts from addresses a source states: OFAC designations, public explorer name tags, addresses shown on crawled websites and contract deployments published on GitHub. Then it follows the chain to the addresses linked to those wallets.</p>
             </div>
             <div class="re-engine-grid">
@@ -168,18 +168,24 @@
                     <table class="re-table">
                         <thead><tr><th scope="col">Heuristic</th><th scope="col">How it links addresses</th><th scope="col">Addresses</th></tr></thead>
                         <tbody>
-                            <tr><td>Common-input ownership</td><td>Bitcoin: inputs spent together in one transaction are treated as one wallet. CoinJoin-shaped transactions are skipped.</td><td data-stat="page.heuristics.0">&nbsp;</td></tr>
-                            <tr><td>Deposit address reuse</td><td>EVM chains: addresses that forward funds to a known exchange hot wallet are treated as that exchange&#39;s deposit addresses.</td><td data-stat="page.heuristics.1">&nbsp;</td></tr>
-                            <tr><td>Sweep to hot wallet</td><td>Deposit addresses consolidated into a labelled hot wallet in one sweep.</td><td data-stat="page.heuristics.2">&nbsp;</td></tr>
-                            <tr><td>Factory creation events</td><td>Contracts created by a protocol&#39;s known factory are attributed to that protocol.</td><td data-stat="page.heuristics.3">&nbsp;</td></tr>
-                            <tr><td>Collected sources</td><td>OFAC, explorer name tags, website displays, GitHub deployments.</td><td data-stat="page.heuristics.4">&nbsp;</td></tr>
+                            <tr><td>Common-input ownership</td><td>Bitcoin: inputs spent together in one transaction are treated as one wallet. CoinJoin-shaped transactions are skipped.</td><td data-stat="page.heuristics.0">105K+</td></tr>
+                            <tr><td>Deposit address reuse</td><td>EVM chains: addresses that forward funds to a known exchange hot wallet are treated as that exchange&#39;s deposit addresses.</td><td data-stat="page.heuristics.1">210K+</td></tr>
+                            <tr><td>Sweep to hot wallet</td><td>Deposit addresses consolidated into a labelled hot wallet in one sweep.</td><td data-stat="page.heuristics.2">28K+</td></tr>
+                            <tr><td>Factory creation events</td><td>Contracts created by a protocol&#39;s known factory are attributed to that protocol.</td><td data-stat="page.heuristics.3">640K+</td></tr>
+                            <tr><td>Collected sources</td><td>OFAC, explorer name tags, website displays, GitHub deployments.</td><td data-stat="page.heuristics.4">53K+</td></tr>
                         </tbody>
                     </table>
                 </div>
                 <div class="re-side">
                     <div class="re-card">
                         <h3>Addresses by chain</h3>
-                        <div class="re-bars" data-chain-bars></div>
+                        <div class="re-bars" data-chain-bars>
+                            <div class="re-bar"><span>Ethereum</span><span class="re-bar-track"><span class="re-bar-fill" style="width:100.0%"></span></span><span class="re-bar-value">753K+</span></div>
+                            <div class="re-bar"><span>Bitcoin</span><span class="re-bar-track"><span class="re-bar-fill" style="width:17.9%"></span></span><span class="re-bar-value">135K+</span></div>
+                            <div class="re-bar"><span>Tron</span><span class="re-bar-track"><span class="re-bar-fill" style="width:9.4%"></span></span><span class="re-bar-value">71K+</span></div>
+                            <div class="re-bar"><span>Arbitrum</span><span class="re-bar-track"><span class="re-bar-fill" style="width:5.6%"></span></span><span class="re-bar-value">42K+</span></div>
+                            <div class="re-bar"><span>Optimism</span><span class="re-bar-track"><span class="re-bar-fill" style="width:2.4%"></span></span><span class="re-bar-value">18K+</span></div>
+                        </div>
                         <p class="re-card-note">Clustering runs on these five. Source labels cover more networks, and growing.</p>
                     </div>
                     <div class="re-card">
@@ -209,11 +215,11 @@
                 </div>
 <pre class="re-code re-mono" aria-label="Example lookup result"><code>{
   <span class="k">"address"</span>: <span class="s">"0x7FF9cFad3877F21d41Da833E2F775dB0569eE3D9"</span>,
-  <span class="k">"chain"</span>: <span class="s">"ETH"</span>,
-  <span class="k">"entity"</span>: <span class="s">"Garantex"</span>,
+  <span class="k">"chain"</span>: <span class="s">"Ethereum"</span>,
+  <span class="k">"entity"</span>: <span class="s">"GARANTEX EUROPE OU"</span>,
   <span class="k">"grade"</span>: <span class="s">"listed"</span>,
   <span class="k">"method"</span>: <span class="s">"ofac_sdn"</span>,
-  <span class="k">"evidence"</span>: <span class="s">"OFAC SDN entry 36025, programs CYBER4"</span>
+  <span class="k">"evidence"</span>: <span class="s">"OFAC SDN entry 36025, programs CYBER4, RUSSIA-EO14024"</span>
 }</code></pre>
             </div>
         </section>
@@ -225,10 +231,10 @@
                 <p>For each VASP, OTC desk, mixer, darknet market or threat group: its licences, legal entities, sanctions entries, enforcement actions and websites. Every value keeps its source, retrieval date and confidence. The engine reports what a source states, never ownership or intent.</p>
             </div>
             <dl class="re-statgrid">
-                <div><dd data-stat="page.entity_engine.0">&nbsp;</dd><dt>entity profiles</dt></div>
-                <div><dd data-stat="page.entity_engine.1">&nbsp;</dd><dt>with an EU MiCA authorisation</dt></div>
-                <div><dd data-stat="page.entity_engine.2">&nbsp;</dd><dt>linked to a legal entity (LEI)</dt></div>
-                <div><dd data-stat="page.entity_engine.3">&nbsp;</dd><dt>cited source documents</dt></div>
+                <div><dd data-stat="page.entity_engine.0">2,900+</dd><dt>entity profiles</dt></div>
+                <div><dd data-stat="page.entity_engine.1">480+</dd><dt>with an EU MiCA authorisation</dt></div>
+                <div><dd data-stat="page.entity_engine.2">590+</dd><dt>linked to a legal entity (LEI)</dt></div>
+                <div><dd data-stat="page.entity_engine.3">3,100+</dd><dt>cited source documents</dt></div>
             </dl>
             <p class="re-growing">&hellip;and growing as new sources are added.</p>
             <p style="font-size:15px;color:var(--ds-text-muted);margin:12px 0 0">Sources: OFAC, EU sanctions list, ESMA MiCA register, GLEIF, CFTC, U.S. Justice Department, MITRE ATT&amp;CK, Wikidata, DNS and the Internet Archive.</p>
