@@ -176,3 +176,6 @@
 .re-sample-cta { padding: 10px 18px 12px; }
 .re-sample-cta .ds-btn { padding: 11px 20px; font-size: 14.5px; }
 @media (min-width: 981px) { .re-sample-panel { min-height: 340px; box-sizing: border-box; } }
+.re-form textarea.re-form-short { min-height: 64px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14.5px; }
+/* Steady digit widths so figures don't wobble while they count up */
+.re-engine-stats dd, .re-statgrid dd, .re-table td:last-child { font-variant-numeric: tabular-nums; }
